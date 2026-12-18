@@ -36,6 +36,22 @@ class WPSSContentAccess {
 	public static string $wpss_post_type_access_key = 'wpss_content_allowed_roles';
 
 	/**
+	 * Nonce action used to protect the content access metabox.
+	 *
+	 * @var string
+	 * @since 1.3.1
+	 */
+	public static string $wpss_nonce_action = 'wpss_save_content_access';
+
+	/**
+	 * Name of the hidden nonce field rendered in the content access metabox.
+	 *
+	 * @var string
+	 * @since 1.3.1
+	 */
+	public static string $wpss_nonce_name = 'wpss_content_access_nonce';
+
+	/**
 	 * Register the metabox, save, and content-filtering hooks.
 	 *
 	 * @since 1.1.0
@@ -144,6 +160,15 @@ class WPSSContentAccess {
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
 		}
+		/**
+		 * Only save when the metabox was actually submitted (valid nonce) by a user allowed to edit
+		 * this post. This also stops Quick Edit, bulk edit and programmatic saves, which don't send
+		 * the field, from wiping the saved access rules.
+		 */
+		$wpss_nonce = isset( $_POST[ self::$wpss_nonce_name ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::$wpss_nonce_name ] ) ) : '';
+		if ( ! wp_verify_nonce( $wpss_nonce, self::$wpss_nonce_action ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
 		$cpt_with_access_rules = WPSSPluginHelper::get_option( 'wpss_cpt_access_control' );
 		if ( $cpt_with_access_rules ) {
 			$cpt_with_access_rules = json_decode( $cpt_with_access_rules, true );
@@ -152,8 +177,7 @@ class WPSSContentAccess {
 		}
 		$wpss_get_post_type = get_post_type( $post_id );
 		if ( in_array( $wpss_get_post_type, $cpt_with_access_rules, true ) ) {
-			$nonce            = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-			$post_role_access = RoleCraftRequest::post( self::$wpss_post_type_access_key, true, $nonce ) ?? false;
+			$post_role_access = RoleCraftRequest::post( self::$wpss_post_type_access_key, true ) ?? false;
 			if ( $post_role_access ) {
 				update_post_meta( $post_id, self::$wpss_post_type_access_key, $post_role_access );
 			} else {

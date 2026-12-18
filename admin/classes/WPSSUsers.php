@@ -75,16 +75,13 @@ class WPSSUsers {
 	 */
 	public function open_user_roles_box(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		if ( current_user_can( 'manage_options' ) ) {
-			$nonce   = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-			$user_id = RoleCraftRequest::post( 'user_id', false, $nonce );
-			WPSSAdminFrontend::render(
-				[
-					'template' => 'content/user-roles-box',
-					'args'     => $user_id,
-				]
-			);
-		}
+		$user_id = RoleCraftRequest::post( 'user_id', false );
+		WPSSAdminFrontend::render(
+			[
+				'template' => 'content/user-roles-box',
+				'args'     => $user_id,
+			]
+		);
 		wp_die();
 	}
 
@@ -119,8 +116,7 @@ class WPSSUsers {
 	public function get_user_details_action(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
 		$instance  = self::instance();
-		$nonce     = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$user_data = $instance->get_user( RoleCraftRequest::post( 'user_id', false, $nonce ) );
+		$user_data = $instance->get_user( RoleCraftRequest::post( 'user_id', false ) );
 		if ( ! is_null( $user_data ) ) {
 			$template = [
 				'template'  => 'content/user-details',
@@ -138,10 +134,9 @@ class WPSSUsers {
 	 */
 	public function set_user_roles_action(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		$nonce              = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$get_user_role_data = RoleCraftRequest::post( 'user_roles', false, $nonce );
+		$get_user_role_data = RoleCraftRequest::post( 'user_roles', false );
 		parse_str( $get_user_role_data, $new_roles );
-		$user_id            = RoleCraftRequest::post( 'user_id', false, $nonce );
+		$user_id            = RoleCraftRequest::post( 'user_id', false );
 		$instance           = self::instance();
 		$current_user_roles = $instance->get_user( $user_id )['user_roles'];
 		if ( empty( $new_roles['wpss-add-role-to-user'] ) ) {
@@ -240,8 +235,7 @@ class WPSSUsers {
 	 */
 	public static function get_users( int $limit = 10, string $search = '' ): array {
 		$rpp            = $limit;
-		$nonce          = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$get_page       = RoleCraftRequest::get( 'cpage', $nonce );
+		$get_page       = RoleCraftRequest::get( 'cpage' );
 		$page           = ! empty( $get_page ) ? (int) $get_page : 1;
 		$offset         = ( $page * $rpp ) - $rpp;
 		$args['number'] = $limit;
@@ -270,12 +264,11 @@ class WPSSUsers {
 	 * @since 1.0.0
 	 */
 	public static function paginate_users( int $rpp, int $total ): ?string {
-		$nonce    = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$get_page = RoleCraftRequest::get( 'cpage', $nonce );
+		$get_page = RoleCraftRequest::get( 'cpage' );
 		$page     = ! empty( $get_page ) ? (int) $get_page : 1;
 		$args     = ! empty( $get_page ) ? [
 			'cpage'  => '%#%',
-			'search' => RoleCraftRequest::get( 'search', $nonce ),
+			'search' => RoleCraftRequest::get( 'search' ),
 		] : [ 'cpage' => '%#%' ];
 
 		$paginate_args = [

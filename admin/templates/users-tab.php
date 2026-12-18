@@ -15,16 +15,14 @@ use WpssUserManager\Admin\WPSSAdminFrontend;
 use WpssUserManager\Admin\WPSSPluginHelper;
 use WpssUserManager\Admin\RoleCraftRequest;
 use WpssUserManager\Admin\WPSSUsers;
-use WpssUserManager\Admin\WPSSUserRolesCapsManager;
 
-$wpss_nonce = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
 ?>
 <p>
 	<?php esc_html_e( 'Select the user to add or remove access permissions. A user can own one or more permissions.', 'wpss-ultimate-user-management' ); ?>
 </p>
 <hr>
 <?php
-$wpss_search = RoleCraftRequest::get( 'wpss-user-search', $wpss_nonce );
+$wpss_search = RoleCraftRequest::get( 'wpss-user-search' );
 ?>
 <form method="get" action="<?php echo esc_url( admin_url() ); ?>" class="wpss-user-select">
 	<input type="hidden" name="page" value="wpss-ultimate-user-management-admin-menu">

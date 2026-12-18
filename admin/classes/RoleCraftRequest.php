@@ -14,7 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Reads and sanitizes $_POST/$_GET values, gated by a nonce.
+ * Reads and sanitizes $_POST/$_GET request values.
+ *
+ * These helpers only read and sanitize input; they do NOT verify a nonce. Callers that change
+ * state must authenticate the request first: AJAX handlers through
+ * WPSSUserRolesCapsManager::wpss_ajax_check_referer(), and form saves through their own nonce.
  *
  * @since 1.0.0
  */
@@ -25,23 +29,21 @@ class RoleCraftRequest {
 	 *
 	 * @param string $post Name of the $_POST key to read.
 	 * @param bool   $is_array Default is false, check if value is an array.
-	 * @param string $nonce Nonce to verify before reading the value.
-	 * @return string|null
+	 * @return string|null Sanitized value, or null when the key is not set.
 	 * @since 1.0.0
 	 */
-	public static function post( string $post, bool $is_array = false, string $nonce = '' ): string|null {
+	public static function post( string $post, bool $is_array = false ): string|null {
 		$output = null;
-		if ( empty( $nonce ) ) {
-			return __( 'Request not allowed.', 'wpss-ultimate-user-management' );
-		}
-		if ( isset( $_POST[ $post ] ) && wp_verify_nonce( $nonce, WPSSUserRolesCapsManager::nonce() ) ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Read-only helper; callers verify the nonce before acting on the value (see class docblock).
+		if ( isset( $_POST[ $post ] ) ) {
 			if ( ! $is_array ) {
 				$output = wp_strip_all_tags( wp_unslash( $_POST[ $post ] ) );
-			} else {
+			} elseif ( is_array( $_POST[ $post ] ) ) {
 				$output = array_map( 'sanitize_text_field', wp_unslash( $_POST[ $post ] ) );
 				$output = wp_json_encode( $output );
 			}
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		return $output;
 	}
@@ -50,18 +52,16 @@ class RoleCraftRequest {
 	 * Read and sanitize a $_GET value.
 	 *
 	 * @param string $get Name of the $_GET key to read.
-	 * @param string $nonce Nonce to verify before reading the value.
-	 * @return string|null
+	 * @return string Sanitized value, or an empty string when the key is not set.
 	 * @since 1.0.0
 	 */
-	public static function get( string $get, string $nonce = '' ): string|null {
+	public static function get( string $get ): string {
 		$output = '';
-		if ( empty( $nonce ) ) {
-			return __( 'Request not allowed.', 'wpss-ultimate-user-management' );
-		}
-		if ( isset( $_GET[ $get ] ) && wp_verify_nonce( $nonce, WPSSUserRolesCapsManager::nonce() ) ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only navigation/filter parameters; no state is changed from these values.
+		if ( isset( $_GET[ $get ] ) ) {
 			$output = wp_strip_all_tags( wp_unslash( $_GET[ $get ] ) );
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		return $output;
 	}

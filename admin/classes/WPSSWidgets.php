@@ -66,8 +66,7 @@ class WPSSWidgets {
 	 */
 	public function save_widget_options(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		$nonce       = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$widget_data = RoleCraftRequest::post( 'wpss_widgets', false, $nonce );
+		$widget_data = RoleCraftRequest::post( 'wpss_widgets', false );
 		parse_str( $widget_data, $widgets_options );
 		if ( isset( $widgets_options['wpss_hide_widget']['administrator'] ) ) {
 			unset( $widgets_options['wpss_hide_widget']['administrator'] );
@@ -85,8 +84,7 @@ class WPSSWidgets {
 	 */
 	public function save_individual_widgets_permissions(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		$nonce       = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$widget_data = RoleCraftRequest::post( 'individual_widgets', false, $nonce );
+		$widget_data = RoleCraftRequest::post( 'individual_widgets', false );
 		parse_str( $widget_data, $widgets_options );
 		if ( isset( $widgets_options['wpss_individual_widgets']['administrator'] ) ) {
 			unset( $widgets_options['wpss_individual_widgets']['administrator'] );
