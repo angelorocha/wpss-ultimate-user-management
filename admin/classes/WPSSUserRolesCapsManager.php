@@ -200,8 +200,7 @@ class WPSSUserRolesCapsManager {
 	 * @since 1.0.0
 	 */
 	public static function is_plugin_menu_page(): bool {
-		$nonce     = wp_create_nonce( self::nonce() );
-		$wpss_menu = RoleCraftRequest::get( 'page', $nonce );
+		$wpss_menu = RoleCraftRequest::get( 'page' );
 		if ( ! empty( $wpss_menu ) && $wpss_menu === self::$plugin_prefix . '-admin-menu' ) {
 			return true;
 		}

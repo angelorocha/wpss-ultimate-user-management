@@ -78,8 +78,7 @@ class WPSSAdminPages {
 	 */
 	public function insert_options_action(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		$nonce    = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$get_data = RoleCraftRequest::post( 'wpss_admin_menus', false, $nonce );
+		$get_data = RoleCraftRequest::post( 'wpss_admin_menus', false );
 		parse_str( $get_data, $menu_data );
 		$key = wp_strip_all_tags( $menu_data['wpss-get-role-to-remove-menu'] );
 		$val = [];

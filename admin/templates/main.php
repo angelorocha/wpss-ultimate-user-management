@@ -15,8 +15,7 @@ use WpssUserManager\Admin\WPSSAdminFrontend;
 use WpssUserManager\Admin\RoleCraftRequest;
 use WpssUserManager\Admin\WPSSUserRolesCapsManager;
 
-$wpss_nonce    = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-$wpss_menu_tab = RoleCraftRequest::get( 'tab', $wpss_nonce );
+$wpss_menu_tab = RoleCraftRequest::get( 'tab' );
 ?>
 <div class="wpss-roles-admin-container">
 	<h3>

@@ -23,6 +23,7 @@ if ( $wpss_get_access_meta ) :
 else :
 	$wpss_get_access_meta = [];
 endif;
+wp_nonce_field( WPSSContentAccess::$wpss_nonce_action, WPSSContentAccess::$wpss_nonce_name );
 if ( ! empty( $wpss_roles ) ) : ?>
 	<ul>
 		<?php foreach ( $wpss_roles as $wpss_role_key => $wpss_role_name ) : ?>

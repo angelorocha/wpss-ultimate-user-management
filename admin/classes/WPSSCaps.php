@@ -88,10 +88,16 @@ class WPSSCaps {
 	 */
 	public function set_capabilities_to_role_action(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		$nonce         = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$get_data_caps = RoleCraftRequest::post( 'capabilities', false, $nonce );
+		$get_data_caps = (string) RoleCraftRequest::post( 'capabilities', false );
 		parse_str( $get_data_caps, $get_caps );
-		$role = RoleCraftRequest::post( 'role', false, $nonce );
+		$role = RoleCraftRequest::post( 'role', false );
+		/**
+		 * An empty form means "remove every capability". A non-empty payload that lacks the
+		 * expected field is malformed, so stop before changing the role.
+		 */
+		if ( ! empty( $get_caps ) && ( ! isset( $get_caps['wpss-caps-to-role'] ) || ! is_array( $get_caps['wpss-caps-to-role'] ) ) ) {
+			wp_die();
+		}
 		if ( $role ) {
 			$instance     = self::instance();
 			$capabilities = ! empty( $get_caps ) ? array_unique( $get_caps['wpss-caps-to-role'] ) : [];
@@ -112,8 +118,7 @@ class WPSSCaps {
 	 */
 	public function get_role_capabilities_action(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		$nonce     = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$role_caps = RoleCraftRequest::post( 'role_caps', false, $nonce );
+		$role_caps = RoleCraftRequest::post( 'role_caps', false );
 		if ( ! empty( $role_caps ) ) {
 			$template = [
 				'template' => 'content/caps-actions',

@@ -94,8 +94,7 @@ class WPSSRoles {
 	 */
 	public function add_role_action(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		$nonce         = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$get_role_data = RoleCraftRequest::post( 'role', false, $nonce );
+		$get_role_data = RoleCraftRequest::post( 'role', false );
 		parse_str( $get_role_data, $role_key );
 		$instance        = self::instance();
 		$add_role_action = $instance->add_role( $role_key['wpss-add-new-role'] );
@@ -116,8 +115,7 @@ class WPSSRoles {
 	public function remove_role_action(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
 		$instance = self::instance();
-		$nonce    = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$role_id  = RoleCraftRequest::post( 'role_id', false, $nonce );
+		$role_id  = RoleCraftRequest::post( 'role_id', false );
 		/** Don't remove WordPress native roles */
 		if ( ! in_array( $role_id, self::$roles_filter, true ) ) {
 			/** If removed role is a default role defined on plugin settings */
@@ -130,8 +128,7 @@ class WPSSRoles {
 			$instance->move_users_without_role_to_default_role( $role_id );
 			$remove_action = $instance->remove_role( sanitize_text_field( $role_id ) );
 			if ( $remove_action ) {
-				$nonce         = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-				$get_role_name = RoleCraftRequest::post( 'role_name', false, $nonce );
+				$get_role_name = RoleCraftRequest::post( 'role_name', false );
 				/* Translators: %s is a role name */
 				printf( esc_html__( 'Role %s successfully removed!', 'wpss-ultimate-user-management' ), esc_html( $get_role_name ) );
 			} else {

@@ -60,8 +60,7 @@ class WPSSPluginSettings {
 	 */
 	public function save_settings(): void {
 		WPSSUserRolesCapsManager::wpss_ajax_check_referer();
-		$nonce             = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
-		$get_settings_data = RoleCraftRequest::post( 'settings', false, $nonce );
+		$get_settings_data = RoleCraftRequest::post( 'settings', false );
 		parse_str( $get_settings_data, $settings );
 		$allow_keys = [
 			'wpss_default_role',

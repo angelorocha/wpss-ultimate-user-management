@@ -12,11 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WpssUserManager\Admin\WPSSAdminPages;
-use WpssUserManager\Admin\WPSSUserRolesCapsManager;
 use WpssUserManager\Admin\RoleCraftRequest;
 use WpssUserManager\Admin\WPSSRoles;
 
-$wpss_nonce = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
 ?>
 <form method="POST" action="" class="wpss-menage-admin-menus">
 	<p>
@@ -29,7 +27,7 @@ $wpss_nonce = wp_create_nonce( WPSSUserRolesCapsManager::nonce() );
 	<?php
 	$wpss_checked     = [];
 	$wpss_selected    = '';
-	$wpss_remove_menu = RoleCraftRequest::post( 'wpss-get-role-to-remove-menu', false, $wpss_nonce );
+	$wpss_remove_menu = RoleCraftRequest::post( 'wpss-get-role-to-remove-menu', false );
 	if ( ! empty( $wpss_remove_menu ) ) :
 		$wpss_selected = $wpss_remove_menu;
 		if ( isset( WPSSAdminPages::get_option()[ $wpss_remove_menu ] ) ) :
