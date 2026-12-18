@@ -5,6 +5,27 @@ jQuery(function ($) {
 	let check_all = $('#select-all');
 	let document = $('body');
 
+	/** Translate Select2 built-in messages with the strings localized from PHP */
+	const select2_i18n = wpss_user_management_object.i18n.select2;
+	if (select2_i18n && $.fn.select2) {
+		const fill = (message, count) => message.replace('%d', count);
+		$.fn.select2.defaults.set('language', {
+			errorLoading: () => select2_i18n.errorLoading,
+			inputTooLong: (args) => {
+				const count = args.input.length - args.maximum;
+				return fill(1 === count ? select2_i18n.inputTooLongOne : select2_i18n.inputTooLongMany, count);
+			},
+			inputTooShort: (args) => fill(select2_i18n.inputTooShort, args.minimum - args.input.length),
+			loadingMore: () => select2_i18n.loadingMore,
+			maximumSelected: (args) => fill(1 === args.maximum ? select2_i18n.maximumSelectedOne : select2_i18n.maximumSelectedMany, args.maximum),
+			noResults: () => select2_i18n.noResults,
+			searching: () => select2_i18n.searching,
+			removeAllItems: () => select2_i18n.removeAllItems,
+			removeItem: () => select2_i18n.removeItem,
+			search: () => select2_i18n.search
+		});
+	}
+
 	/** Menu Pages Action */
 	$('#wpss-roles-list').select2();
 	menu_admin_form.on('submit', function (e) {

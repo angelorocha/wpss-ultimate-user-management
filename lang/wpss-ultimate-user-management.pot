@@ -1,25 +1,46 @@
 # Copyright (C) 2026 Angelo Rocha
 # This file is distributed under the GNU General Public License v3 or later.
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: RoleCraft: User Access Control – Roles, Capabilities & Content Restriction 1.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpss-ultimate-user-management\n"
-"POT-Creation-Date: 2026-08-18 15:05-0300\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-18T05:34:25+00:00\n"
+"Project-Id-Version: RoleCraft: User Access Control 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpss-ultimate-user-management\n"
 "X-Domain: wpss-ultimate-user-management\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __;_e;_n;_x;esc_html__;esc_html_e;esc_attr__;esc_attr_e\n"
-"X-Poedit-SearchPath-0: .\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-#: admin/classes/RoleCraftRequest.php:35 admin/classes/RoleCraftRequest.php:60
+#. Plugin Name of the plugin
+#: wpss-ultimate-user-management.php:9
+msgid "RoleCraft: User Access Control – Roles, Capabilities & Content Restriction"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wpss-ultimate-user-management.php:10
+msgid "https://github.com/angelorocha/wpss-ultimate-user-management"
+msgstr ""
+
+#. Description of the plugin
+#: wpss-ultimate-user-management.php:11
+msgid "Complete access control solution. Manage custom user roles, granular capabilities, admin menu visibility, classic widgets, and per-post content restrictions with ease."
+msgstr ""
+
+#. Author of the plugin
+#: wpss-ultimate-user-management.php:16
+msgid "Angelo Rocha"
+msgstr ""
+
+#. Author URI of the plugin
+#: wpss-ultimate-user-management.php:17
+msgid "https://angelorocha.com.br"
+msgstr ""
+
+#: admin/classes/RoleCraftRequest.php:35
+#: admin/classes/RoleCraftRequest.php:60
 msgid "Request not allowed."
 msgstr ""
 
@@ -36,8 +57,9 @@ msgid "Capabilities List"
 msgstr ""
 
 #: admin/classes/WPSSAdminFrontend.php:48
-#: admin/classes/WPSSUserRolesCapsManager.php:162
-#: admin/classes/WPSSUserRolesCapsManager.php:163 admin/templates/main.php:24
+#: admin/classes/WPSSUserRolesCapsManager.php:152
+#: admin/classes/WPSSUserRolesCapsManager.php:153
+#: admin/templates/main.php:24
 msgid "User Management"
 msgstr ""
 
@@ -46,7 +68,7 @@ msgid "Admin/Front Widgets"
 msgstr ""
 
 #: admin/classes/WPSSAdminFrontend.php:50
-#: admin/templates/individual-widgets-tab.php:27
+#: admin/templates/individual-widgets-tab.php:28
 msgid "Sidebar Widgets"
 msgstr ""
 
@@ -58,11 +80,11 @@ msgstr ""
 msgid "Template not found..."
 msgstr ""
 
-#: admin/classes/WPSSAdminPages.php:95
+#: admin/classes/WPSSAdminPages.php:91
 msgid "Select a valid role"
 msgstr ""
 
-#: admin/classes/WPSSAdminPages.php:99
+#: admin/classes/WPSSAdminPages.php:95
 msgid "Options updated successfully"
 msgstr ""
 
@@ -74,33 +96,101 @@ msgstr ""
 msgid "Who can access: "
 msgstr ""
 
-#: admin/classes/WPSSRoles.php:103
+#. Translators: %s is a role name
+#: admin/classes/WPSSRoles.php:104
 #, php-format
 msgid "Role %s successfully added!"
 msgstr ""
 
-#: admin/classes/WPSSRoles.php:105
+#: admin/classes/WPSSRoles.php:106
 msgid "Failed to create role"
 msgstr ""
 
-#: admin/classes/WPSSRoles.php:130
+#. Translators: %s is a role id
+#: admin/classes/WPSSRoles.php:126
+#, php-format
+msgid "The %s role is set as the default for users without a role in the plugin settings. Change the default role before deleting it."
+msgstr ""
+
+#. Translators: %s is a role name
+#: admin/classes/WPSSRoles.php:136
 #, php-format
 msgid "Role %s successfully removed!"
 msgstr ""
 
-#: admin/classes/WPSSRoles.php:132
+#: admin/classes/WPSSRoles.php:138
 msgid "Failed to remove role"
 msgstr ""
 
-#: admin/classes/WPSSUserRolesCapsManager.php:74
+#: admin/classes/WPSSUserRolesCapsManager.php:186
 msgid "No changes made"
 msgstr ""
 
-#: admin/classes/WPSSUsers.php:333
+#: admin/classes/WPSSUserRolesCapsManager.php:207
+msgid "The results could not be loaded."
+msgstr ""
+
+#. translators: %d: number of characters to delete (singular).
+#: admin/classes/WPSSUserRolesCapsManager.php:209
+#, php-format
+msgid "Please delete %d character"
+msgstr ""
+
+#. translators: %d: number of characters to delete (plural).
+#: admin/classes/WPSSUserRolesCapsManager.php:211
+#, php-format
+msgid "Please delete %d characters"
+msgstr ""
+
+#. translators: %d: number of characters still required.
+#: admin/classes/WPSSUserRolesCapsManager.php:213
+#, php-format
+msgid "Please enter %d or more characters"
+msgstr ""
+
+#: admin/classes/WPSSUserRolesCapsManager.php:214
+msgid "Loading more results…"
+msgstr ""
+
+#. translators: %d: maximum number of items that can be selected (singular).
+#: admin/classes/WPSSUserRolesCapsManager.php:216
+#, php-format
+msgid "You can only select %d item"
+msgstr ""
+
+#. translators: %d: maximum number of items that can be selected (plural).
+#: admin/classes/WPSSUserRolesCapsManager.php:218
+#, php-format
+msgid "You can only select %d items"
+msgstr ""
+
+#: admin/classes/WPSSUserRolesCapsManager.php:219
+msgid "No results found"
+msgstr ""
+
+#: admin/classes/WPSSUserRolesCapsManager.php:220
+msgid "Searching…"
+msgstr ""
+
+#: admin/classes/WPSSUserRolesCapsManager.php:221
+msgid "Remove all items"
+msgstr ""
+
+#: admin/classes/WPSSUserRolesCapsManager.php:222
+msgid "Remove item"
+msgstr ""
+
+#: admin/classes/WPSSUserRolesCapsManager.php:223
+#: admin/templates/users-tab.php:37
+msgid "Search"
+msgstr ""
+
+#: admin/classes/WPSSUsers.php:323
 msgid "Y-m-d H:i:s"
 msgstr ""
 
-#: admin/classes/WPSSWidgets.php:79 admin/classes/WPSSWidgets.php:99
+#: admin/classes/WPSSWidgets.php:76
+#: admin/classes/WPSSWidgets.php:95
 msgid "Options saved!"
 msgstr ""
 
@@ -112,6 +202,7 @@ msgstr ""
 msgid "Select the role"
 msgstr ""
 
+#. Translators: %s is a role name
 #: admin/templates/content/caps-actions.php:29
 #, php-format
 msgid "Select the capabilities to the Role %s:"
@@ -146,10 +237,11 @@ msgid "Search tax cap"
 msgstr ""
 
 #: admin/templates/content/caps-actions.php:149
-#: admin/templates/roles-tab.php:93
+#: admin/templates/roles-tab.php:99
 msgid "Add"
 msgstr ""
 
+#. Translators: %s is user display name
 #: admin/templates/content/edit-user-link.php:19
 #: admin/templates/content/edit-user-link.php:22
 #, php-format
@@ -204,11 +296,11 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: admin/templates/individual-widgets-tab.php:29
+#: admin/templates/individual-widgets-tab.php:30
 msgid "Use this option to show/hide individual Widgets/Blocks in any sidebar. This option hides Widgets only from the frontend."
 msgstr ""
 
-#: admin/templates/individual-widgets-tab.php:81
+#: admin/templates/individual-widgets-tab.php:82
 #: admin/templates/widgets-tab.php:64
 msgid "Save Options"
 msgstr ""
@@ -221,11 +313,13 @@ msgstr ""
 msgid "Stay in touch"
 msgstr ""
 
-#: admin/templates/main.php:76 admin/templates/main.php:77
+#: admin/templates/main.php:76
+#: admin/templates/main.php:77
 msgid "Follow on LinkedIn"
 msgstr ""
 
-#: admin/templates/main.php:80 admin/templates/main.php:81
+#: admin/templates/main.php:80
+#: admin/templates/main.php:81
 msgid "Follow on Github"
 msgstr ""
 
@@ -245,27 +339,40 @@ msgstr ""
 msgid "Remove Menu"
 msgstr ""
 
+#. Translators: 1: capability name, 2: role name
 #: admin/templates/messages/add-role-cap.php:24
 #, php-format
 msgid "Capability %1$s added to role %2$s."
-msgstr ""
+msgid_plural "Capabilities %1$s added to role %2$s."
+msgstr[0] ""
+msgstr[1] ""
 
+#. Translators: 1: capability name, 2: role name
 #: admin/templates/messages/remove-role-cap.php:24
 #, php-format
 msgid "Capability %1$s removed from role %2$s."
-msgstr ""
+msgid_plural "Capabilities %1$s removed from role %2$s."
+msgstr[0] ""
+msgstr[1] ""
 
-#: admin/templates/messages/user-role-add.php:24
+#. Translators: %s role name
+#: admin/templates/messages/user-role-add.php:23
 #, php-format
 msgid "Role %s successfully added"
-msgstr ""
+msgid_plural "Roles %s successfully added"
+msgstr[0] ""
+msgstr[1] ""
 
-#: admin/templates/messages/user-role-remove.php:23
+#. Translators: %s role name
+#: admin/templates/messages/user-role-remove.php:22
 #, php-format
 msgid "Role %s successfully removed"
-msgstr ""
+msgid_plural "Roles %s successfully removed"
+msgstr[0] ""
+msgstr[1] ""
 
-#: admin/templates/roles-tab.php:24
+#. Translators: 1: default role name
+#: admin/templates/roles-tab.php:23
 #, php-format
 msgid "Add or remove custom roles. Native WordPress roles cannot be deleted. When a role is deleted, users who only have this role are moved to the default role (%1$s)."
 msgstr ""
@@ -282,7 +389,8 @@ msgstr ""
 msgid "Users"
 msgstr ""
 
-#: admin/templates/roles-tab.php:39 admin/templates/roles-tab.php:80
+#: admin/templates/roles-tab.php:39
+#: admin/templates/roles-tab.php:86
 msgid "Delete"
 msgstr ""
 
@@ -290,23 +398,28 @@ msgstr ""
 msgid "Delete Role"
 msgstr ""
 
-#: admin/templates/roles-tab.php:70
+#: admin/templates/roles-tab.php:57
+#: admin/templates/roles-tab.php:58
+msgid "View users"
+msgstr ""
+
+#: admin/templates/roles-tab.php:76
 msgid "Total Users"
 msgstr ""
 
-#: admin/templates/roles-tab.php:77
+#: admin/templates/roles-tab.php:83
 msgid "Are you sure you want to delete the role:"
 msgstr ""
 
-#: admin/templates/roles-tab.php:81
+#: admin/templates/roles-tab.php:87
 msgid "Cancel"
 msgstr ""
 
-#: admin/templates/roles-tab.php:83
+#: admin/templates/roles-tab.php:89
 msgid "This action cannot be undone."
 msgstr ""
 
-#: admin/templates/roles-tab.php:91
+#: admin/templates/roles-tab.php:97
 msgid "Add Role"
 msgstr ""
 
@@ -370,164 +483,10 @@ msgstr ""
 msgid "Search User"
 msgstr ""
 
-#: admin/templates/users-tab.php:37
-msgid "Search"
-msgstr ""
-
 #: admin/templates/widgets-tab.php:27
 msgid "Classic Widgets Permissions"
 msgstr ""
 
 #: admin/templates/widgets-tab.php:29
 msgid "Use this option to disable the use of Classic Widgets for specific roles. This option removes Classic Widgets from both the administration and the frontend."
-msgstr ""
-
-#: node_modules/meow/node_modules/yargs-parser/build/lib/yargs-parser.js:419
-#, javascript-format
-msgid "Argument unexpected for: %s"
-msgstr ""
-
-#: node_modules/meow/node_modules/yargs-parser/build/lib/yargs-parser.js:428
-#: node_modules/meow/node_modules/yargs-parser/build/lib/yargs-parser.js:442
-#: node_modules/meow/node_modules/yargs-parser/build/lib/yargs-parser.js:495
-#: node_modules/sass-graph/node_modules/yargs-parser/index.js:367
-#: node_modules/yargs-parser/index.js:302
-#, javascript-format
-msgid "Not enough arguments following: %s"
-msgstr ""
-
-#: node_modules/meow/node_modules/yargs-parser/build/lib/yargs-parser.js:634
-#: node_modules/sass-graph/node_modules/yargs-parser/index.js:541
-#: node_modules/yargs-parser/index.js:450
-#, javascript-format
-msgid "Invalid JSON config file: %s"
-msgstr ""
-
-#: node_modules/meow/node_modules/yargs-parser/build/lib/yargs-parser.js:963
-#, javascript-format
-msgid "Invalid configuration: %s, opts.count excludes opts.array."
-msgstr ""
-
-#: node_modules/meow/node_modules/yargs-parser/build/lib/yargs-parser.js:967
-#, javascript-format
-msgid "Invalid configuration: %s, opts.count excludes opts.narg."
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:92
-msgid "Positionals:"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:192
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:194
-msgid "command"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:203
-#: node_modules/yargs/lib/usage.js:169
-msgid "Commands:"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:223
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:458
-#: node_modules/yargs/lib/usage.js:177 node_modules/yargs/lib/usage.js:407
-msgid "default:"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:225
-#: node_modules/yargs/lib/usage.js:179
-msgid "aliases:"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:288
-#: node_modules/yargs/lib/usage.js:241
-msgid "boolean"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:289
-#: node_modules/yargs/lib/usage.js:242
-msgid "count"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:290
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:291
-#: node_modules/yargs/lib/usage.js:243 node_modules/yargs/lib/usage.js:244
-msgid "string"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:292
-#: node_modules/yargs/lib/usage.js:245
-msgid "array"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:293
-#: node_modules/yargs/lib/usage.js:246
-msgid "number"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:297
-#: node_modules/yargs/lib/usage.js:250
-msgid "required"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:298
-#: node_modules/yargs/lib/usage.js:251
-msgid "choices:"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:317
-#: node_modules/yargs/lib/usage.js:270
-msgid "Examples:"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/usage.js:436
-#: node_modules/yargs/lib/usage.js:385
-msgid "generated-value"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:29
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:52
-#: node_modules/yargs/lib/validation.js:26
-#: node_modules/yargs/lib/validation.js:49
-#, javascript-format
-msgid "Not enough non-option arguments: got %s, need at least %s"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:40
-#: node_modules/yargs/lib/validation.js:37
-#, javascript-format
-msgid "Too many non-option arguments: got %s, maximum of %s"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:147
-#: node_modules/yargs/lib/validation.js:185
-msgid "Invalid values:"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:150
-#: node_modules/yargs/lib/validation.js:188
-#, javascript-format
-msgid "Argument: %s, Given: %s, Choices: %s"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:180
-#: node_modules/yargs/lib/validation.js:218
-#, javascript-format
-msgid "Argument check failed: %s"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:256
-#: node_modules/yargs/lib/validation.js:283
-msgid "Implications failed:"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:295
-#: node_modules/yargs/lib/validation.js:313
-#, javascript-format
-msgid "Arguments %s and %s are mutually exclusive"
-msgstr ""
-
-#: node_modules/sass-graph/node_modules/yargs/lib/validation.js:316
-#: node_modules/yargs/lib/validation.js:332
-#, javascript-format
-msgid "Did you mean %s?"
 msgstr ""
