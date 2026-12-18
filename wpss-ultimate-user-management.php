@@ -11,7 +11,6 @@
  * Description: Complete access control solution. Manage custom user roles, granular capabilities, admin menu visibility, classic widgets, and per-post content restrictions with ease.
  * Version: 1.3.0
  * Requires at least: 6.1
- * Tested up to: 7.1
  * Requires PHP: 8.1
  * Author: Angelo Rocha
  * Author URI: https://angelorocha.com.br
