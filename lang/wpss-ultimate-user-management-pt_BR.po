@@ -1,25 +1,51 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSS Ultimate User Management\n"
-"POT-Creation-Date: 2026-08-25 16:12-0300\n"
-"PO-Revision-Date: 2026-08-25 16:12-0300\n"
-"Last-Translator: \n"
-"Language-Team: contato@angelorocha.com.br\n"
-"Language: pt_BR\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_BR\n"
+"Language-Team: contato@angelorocha.com.br\n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-18T05:43:53+00:00\n"
+"POT-Creation-Date: 2026-08-25 16:12-0300\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Project-Id-Version: WPSS Ultimate User Management\n"
+"Report-Msgid-Bugs-To: \n"
 "X-Generator: Poedit 3.9\n"
 "X-Poedit-Basepath: ..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n;_x;esc_html__;esc_attr__;esc_attr;esc_html_e;esc_attr_e\n"
+"X-Poedit-KeywordsList: __;_e;_n;_x;esc_html__;esc_attr__;esc_attr;esc_html_e;esc_attr_e\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: node_modules\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
-#: admin/classes/RoleCraftRequest.php:35 admin/classes/RoleCraftRequest.php:60
+#. Plugin Name of the plugin
+#: wpss-ultimate-user-management.php:9
+msgid "RoleCraft: User Access Control – Roles, Capabilities & Content Restriction"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wpss-ultimate-user-management.php:10
+msgid "https://github.com/angelorocha/wpss-ultimate-user-management"
+msgstr ""
+
+#. Description of the plugin
+#: wpss-ultimate-user-management.php:11
+msgid "Complete access control solution. Manage custom user roles, granular capabilities, admin menu visibility, classic widgets, and per-post content restrictions with ease."
+msgstr "Solução completa de controle de acesso. Gerencie funções de usuário personalizadas, capacidades granulares, visibilidade de menus do admin, widgets clássicos e restrições de conteúdo por post com facilidade."
+
+#. Author of the plugin
+#: wpss-ultimate-user-management.php:16
+msgid "Angelo Rocha"
+msgstr ""
+
+#. Author URI of the plugin
+#: wpss-ultimate-user-management.php:17
+msgid "https://angelorocha.com.br"
+msgstr ""
+
+#: admin/classes/RoleCraftRequest.php:35
+#: admin/classes/RoleCraftRequest.php:60
 msgid "Request not allowed."
 msgstr "Requisição não permitida"
 
@@ -37,7 +63,8 @@ msgstr "Lista de Capabilities"
 
 #: admin/classes/WPSSAdminFrontend.php:48
 #: admin/classes/WPSSUserRolesCapsManager.php:152
-#: admin/classes/WPSSUserRolesCapsManager.php:153 admin/templates/main.php:24
+#: admin/classes/WPSSUserRolesCapsManager.php:153
+#: admin/templates/main.php:24
 msgid "User Management"
 msgstr "Gerenciamento de Usuários"
 
@@ -74,6 +101,7 @@ msgstr "Sem permissão para acessar este conteúdo."
 msgid "Who can access: "
 msgstr "Quem pode acessar: "
 
+#. Translators: %s is a role name
 #: admin/classes/WPSSRoles.php:104
 #, php-format
 msgid "Role %s successfully added!"
@@ -83,15 +111,13 @@ msgstr "Role %s adicionada com sucesso!"
 msgid "Failed to create role"
 msgstr "Falha ao criar role"
 
+#. Translators: %s is a role id
 #: admin/classes/WPSSRoles.php:126
 #, php-format
-msgid ""
-"The %s role is set as the default for users without a role in the plugin "
-"settings. Change the default role before deleting it."
-msgstr ""
-"A função %s está definida como padrão para usuários sem função nas "
-"configurações do plugin. Altere a função padrão antes de excluí-la."
+msgid "The %s role is set as the default for users without a role in the plugin settings. Change the default role before deleting it."
+msgstr "A função %s está definida como padrão para usuários sem função nas configurações do plugin. Altere a função padrão antes de excluí-la."
 
+#. Translators: %s is a role name
 #: admin/classes/WPSSRoles.php:136
 #, php-format
 msgid "Role %s successfully removed!"
@@ -105,11 +131,71 @@ msgstr "Falha ao remover role"
 msgid "No changes made"
 msgstr "Nenhuma alteração realizada"
 
+#: admin/classes/WPSSUserRolesCapsManager.php:207
+msgid "The results could not be loaded."
+msgstr "Os resultados não puderam ser carregados."
+
+#. translators: %d: number of characters to delete (singular).
+#: admin/classes/WPSSUserRolesCapsManager.php:209
+#, php-format
+msgid "Please delete %d character"
+msgstr "Apague %d caractere"
+
+#. translators: %d: number of characters to delete (plural).
+#: admin/classes/WPSSUserRolesCapsManager.php:211
+#, php-format
+msgid "Please delete %d characters"
+msgstr "Apague %d caracteres"
+
+#. translators: %d: number of characters still required.
+#: admin/classes/WPSSUserRolesCapsManager.php:213
+#, php-format
+msgid "Please enter %d or more characters"
+msgstr "Digite %d ou mais caracteres"
+
+#: admin/classes/WPSSUserRolesCapsManager.php:214
+msgid "Loading more results…"
+msgstr "Carregando mais resultados…"
+
+#. translators: %d: maximum number of items that can be selected (singular).
+#: admin/classes/WPSSUserRolesCapsManager.php:216
+#, php-format
+msgid "You can only select %d item"
+msgstr "Você só pode selecionar %d item"
+
+#. translators: %d: maximum number of items that can be selected (plural).
+#: admin/classes/WPSSUserRolesCapsManager.php:218
+#, php-format
+msgid "You can only select %d items"
+msgstr "Você só pode selecionar %d itens"
+
+#: admin/classes/WPSSUserRolesCapsManager.php:219
+msgid "No results found"
+msgstr "Nenhum resultado encontrado"
+
+#: admin/classes/WPSSUserRolesCapsManager.php:220
+msgid "Searching…"
+msgstr "Pesquisando…"
+
+#: admin/classes/WPSSUserRolesCapsManager.php:221
+msgid "Remove all items"
+msgstr "Remover todos os itens"
+
+#: admin/classes/WPSSUserRolesCapsManager.php:222
+msgid "Remove item"
+msgstr "Remover item"
+
+#: admin/classes/WPSSUserRolesCapsManager.php:223
+#: admin/templates/users-tab.php:37
+msgid "Search"
+msgstr "Buscar"
+
 #: admin/classes/WPSSUsers.php:323
 msgid "Y-m-d H:i:s"
 msgstr "d-m-Y H:i:s"
 
-#: admin/classes/WPSSWidgets.php:76 admin/classes/WPSSWidgets.php:95
+#: admin/classes/WPSSWidgets.php:76
+#: admin/classes/WPSSWidgets.php:95
 msgid "Options saved!"
 msgstr "Opções salvas!"
 
@@ -121,6 +207,7 @@ msgstr "Selecione a role para adicionar capabilities."
 msgid "Select the role"
 msgstr "Selecione a role"
 
+#. Translators: %s is a role name
 #: admin/templates/content/caps-actions.php:29
 #, php-format
 msgid "Select the capabilities to the Role %s:"
@@ -159,6 +246,7 @@ msgstr "Buscar tax cap"
 msgid "Add"
 msgstr "Adicionar"
 
+#. Translators: %s is user display name
 #: admin/templates/content/edit-user-link.php:19
 #: admin/templates/content/edit-user-link.php:22
 #, php-format
@@ -214,12 +302,8 @@ msgid "Edit"
 msgstr "Editar"
 
 #: admin/templates/individual-widgets-tab.php:30
-msgid ""
-"Use this option to show/hide individual Widgets/Blocks in any sidebar. This "
-"option hides Widgets only from the frontend."
-msgstr ""
-"Use esta opção para mostrar/ocultar Widgets/Blocos individualmente em "
-"qualquer sidebar. Esta opção oculta somente Widgets no Frontend."
+msgid "Use this option to show/hide individual Widgets/Blocks in any sidebar. This option hides Widgets only from the frontend."
+msgstr "Use esta opção para mostrar/ocultar Widgets/Blocos individualmente em qualquer sidebar. Esta opção oculta somente Widgets no Frontend."
 
 #: admin/templates/individual-widgets-tab.php:82
 #: admin/templates/widgets-tab.php:64
@@ -234,21 +318,19 @@ msgstr "Made with love"
 msgid "Stay in touch"
 msgstr "Fique em contato"
 
-#: admin/templates/main.php:76 admin/templates/main.php:77
+#: admin/templates/main.php:76
+#: admin/templates/main.php:77
 msgid "Follow on LinkedIn"
 msgstr "Siga no Linkedin"
 
-#: admin/templates/main.php:80 admin/templates/main.php:81
+#: admin/templates/main.php:80
+#: admin/templates/main.php:81
 msgid "Follow on Github"
 msgstr "Siga no Github"
 
 #: admin/templates/menus-tab.php:23
-msgid ""
-"Select the role to edit access to administrative menu items. This option "
-"only hides the menu items, it does not remove the role capability."
-msgstr ""
-"Selecione a role para editar o acesso aos menus da administração. Esta opção "
-"somente esconde o item do menu, não remove o acesso direto."
+msgid "Select the role to edit access to administrative menu items. This option only hides the menu items, it does not remove the role capability."
+msgstr "Selecione a role para editar o acesso aos menus da administração. Esta opção somente esconde o item do menu, não remove o acesso direto."
 
 #: admin/templates/menus-tab.php:27
 msgid "Select role:"
@@ -262,36 +344,43 @@ msgstr "Selecionar todas"
 msgid "Remove Menu"
 msgstr "Remover menu"
 
+#. Translators: 1: capability name, 2: role name
 #: admin/templates/messages/add-role-cap.php:24
 #, php-format
 msgid "Capability %1$s added to role %2$s."
-msgstr "Capability %1$s adicionada para a role %2$s."
+msgid_plural "Capabilities %1$s added to role %2$s."
+msgstr[0] "Capability %1$s adicionada para a role %2$s."
+msgstr[1] "Capabilities %1$s adicionadas para a role %2$s."
 
+#. Translators: 1: capability name, 2: role name
 #: admin/templates/messages/remove-role-cap.php:24
 #, php-format
 msgid "Capability %1$s removed from role %2$s."
-msgstr "Capability %1$s removida da role %2$s."
+msgid_plural "Capabilities %1$s removed from role %2$s."
+msgstr[0] "Capability %1$s removida da role %2$s."
+msgstr[1] "Capabilities %1$s removidas da role %2$s."
 
-#: admin/templates/messages/user-role-add.php:24
+#. Translators: %s role name
+#: admin/templates/messages/user-role-add.php:23
 #, php-format
 msgid "Role %s successfully added"
-msgstr "Role %s adicionada com sucesso"
+msgid_plural "Roles %s successfully added"
+msgstr[0] "Role %s adicionada com sucesso"
+msgstr[1] "Roles %s adicionadas com sucesso"
 
-#: admin/templates/messages/user-role-remove.php:23
+#. Translators: %s role name
+#: admin/templates/messages/user-role-remove.php:22
 #, php-format
 msgid "Role %s successfully removed"
-msgstr "Role %s removida com sucesso"
+msgid_plural "Roles %s successfully removed"
+msgstr[0] "Role %s removida com sucesso"
+msgstr[1] "Roles %s removidas com sucesso"
 
-#: admin/templates/roles-tab.php:24
+#. Translators: 1: default role name
+#: admin/templates/roles-tab.php:23
 #, php-format
-msgid ""
-"Add or remove custom roles. Native WordPress roles cannot be deleted. When a "
-"role is deleted, users who only have this role are moved to the default role "
-"(%1$s)."
-msgstr ""
-"Adicione ou remova roles customizadas. Roles nativas do WordPress não podem "
-"ser excluídas. Quando uma role for deletada, usuários são movidos para a "
-"role padrão (%1$s)."
+msgid "Add or remove custom roles. Native WordPress roles cannot be deleted. When a role is deleted, users who only have this role are moved to the default role (%1$s)."
+msgstr "Adicione ou remova roles customizadas. Roles nativas do WordPress não podem ser excluídas. Quando uma role for deletada, usuários são movidos para a role padrão (%1$s)."
 
 #: admin/templates/roles-tab.php:34
 msgid "Role management"
@@ -305,7 +394,8 @@ msgstr "Role"
 msgid "Users"
 msgstr "Usuários"
 
-#: admin/templates/roles-tab.php:39 admin/templates/roles-tab.php:86
+#: admin/templates/roles-tab.php:39
+#: admin/templates/roles-tab.php:86
 msgid "Delete"
 msgstr "Deletar"
 
@@ -313,9 +403,10 @@ msgstr "Deletar"
 msgid "Delete Role"
 msgstr "Deletar Role"
 
-#: admin/templates/roles-tab.php:57 admin/templates/roles-tab.php:58
+#: admin/templates/roles-tab.php:57
+#: admin/templates/roles-tab.php:58
 msgid "View users"
-msgstr ""
+msgstr "Ver usuários"
 
 #: admin/templates/roles-tab.php:76
 msgid "Total Users"
@@ -346,11 +437,8 @@ msgid "When user have no roles, assign user in this role: "
 msgstr "Quando um usuário não tiver nenhuma role, defina esta role: "
 
 #: admin/templates/settings-tab.php:37
-msgid ""
-"This option works only if the user have only one role and it was deleted."
-msgstr ""
-"Esta opção somente funciona caso um usuário tenha somente uma role e seja "
-"removida."
+msgid "This option works only if the user have only one role and it was deleted."
+msgstr "Esta opção somente funciona caso um usuário tenha somente uma role e seja removida."
 
 #: admin/templates/settings-tab.php:42
 msgid "Number of entries on User Management screen: "
@@ -378,9 +466,7 @@ msgstr "Habilitar controle de conteúdo para estes post types:"
 
 #: admin/templates/settings-tab.php:131
 msgid "Type a message to show when user no have access to content:"
-msgstr ""
-"Escreva uma mensagem para  exibir quando um usuário não tiver acesso ao "
-"conteúdo:"
+msgstr "Escreva uma mensagem para  exibir quando um usuário não tiver acesso ao conteúdo:"
 
 #: admin/templates/settings-tab.php:142
 msgid "Hide admin bar to this roles:"
@@ -395,33 +481,17 @@ msgid "Save Settings"
 msgstr "Salvar Configurações"
 
 #: admin/templates/users-tab.php:23
-msgid ""
-"Select the user to add or remove access permissions. A user can own one or "
-"more permissions."
-msgstr ""
-"Selecione um usuário para adicionar ou remover permissões. Um usuário pode "
-"ter uma ou mais permissões."
+msgid "Select the user to add or remove access permissions. A user can own one or more permissions."
+msgstr "Selecione um usuário para adicionar ou remover permissões. Um usuário pode ter uma ou mais permissões."
 
 #: admin/templates/users-tab.php:33
 msgid "Search User"
 msgstr "Buscar Usuário"
-
-#: admin/templates/users-tab.php:37
-msgid "Search"
-msgstr "Buscar"
 
 #: admin/templates/widgets-tab.php:27
 msgid "Classic Widgets Permissions"
 msgstr "Permissões dos Widgets Clássicos"
 
 #: admin/templates/widgets-tab.php:29
-msgid ""
-"Use this option to disable the use of Classic Widgets for specific roles. "
-"This option removes Classic Widgets from both the administration and the "
-"frontend."
-msgstr ""
-"Use esta opção para desativas Widgets Clássicos para uma role específica. "
-"Esta opção remove Widgets na administração e no frontend."
-
-#~ msgid "Allow content only this roles: "
-#~ msgstr "Permitir acesso somente para estas roles: "
+msgid "Use this option to disable the use of Classic Widgets for specific roles. This option removes Classic Widgets from both the administration and the frontend."
+msgstr "Use esta opção para desativas Widgets Clássicos para uma role específica. Esta opção remove Widgets na administração e no frontend."

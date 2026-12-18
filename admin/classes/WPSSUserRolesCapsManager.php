@@ -184,6 +184,7 @@ class WPSSUserRolesCapsManager {
 					'nonce'    => wp_create_nonce( self::$nonce ),
 					'i18n'     => [
 						'no_changes_made' => __( 'No changes made', 'wpss-ultimate-user-management' ),
+						'select2'         => self::select2_messages(),
 					],
 				];
 			}
@@ -191,6 +192,36 @@ class WPSSUserRolesCapsManager {
 			wp_enqueue_script( self::$plugin_prefix . '-js', WPSS_URCM_PLUGIN_URI . 'assets/js/js.min.js', [ 'jquery' ], self::$plugin_file_version, true );
 			wp_localize_script( self::$plugin_prefix . '-js', 'wpss_user_management_object', $this->global_params );
 		}
+	}
+
+	/**
+	 * Translated messages for the bundled Select2 library.
+	 *
+	 * Placeholders (%d) are replaced by the script, since Select2 builds these messages in JavaScript.
+	 *
+	 * @return array<string, string>
+	 * @since 1.3.1
+	 */
+	private static function select2_messages(): array {
+		return [
+			'errorLoading'        => __( 'The results could not be loaded.', 'wpss-ultimate-user-management' ),
+			/* translators: %d: number of characters to delete (singular). */
+			'inputTooLongOne'     => __( 'Please delete %d character', 'wpss-ultimate-user-management' ),
+			/* translators: %d: number of characters to delete (plural). */
+			'inputTooLongMany'    => __( 'Please delete %d characters', 'wpss-ultimate-user-management' ),
+			/* translators: %d: number of characters still required. */
+			'inputTooShort'       => __( 'Please enter %d or more characters', 'wpss-ultimate-user-management' ),
+			'loadingMore'         => __( 'Loading more results…', 'wpss-ultimate-user-management' ),
+			/* translators: %d: maximum number of items that can be selected (singular). */
+			'maximumSelectedOne'  => __( 'You can only select %d item', 'wpss-ultimate-user-management' ),
+			/* translators: %d: maximum number of items that can be selected (plural). */
+			'maximumSelectedMany' => __( 'You can only select %d items', 'wpss-ultimate-user-management' ),
+			'noResults'           => __( 'No results found', 'wpss-ultimate-user-management' ),
+			'searching'           => __( 'Searching…', 'wpss-ultimate-user-management' ),
+			'removeAllItems'      => __( 'Remove all items', 'wpss-ultimate-user-management' ),
+			'removeItem'          => __( 'Remove item', 'wpss-ultimate-user-management' ),
+			'search'              => __( 'Search', 'wpss-ultimate-user-management' ),
+		];
 	}
 
 	/**
